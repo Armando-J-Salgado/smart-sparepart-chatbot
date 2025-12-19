@@ -79,15 +79,15 @@ export default async function ChatsAntiguos() {
             {/* Primero va la sección del boton */}
             <input type="checkbox" name="checkboxMenu" id="idCheckboxMenu" className='checkMenu'/>
             <label htmlFor="idCheckboxMenu" className='checkMenuLabel mt-2'>
-                <Bars3Icon className='text-gray-700 w-7 h-7 place-self-center hover:bg-gray-200' id="iconoAbrirMenu"/>
-                <XMarkIcon className='text-gray-700 w-7 h-7 place-self-end hover:bg-gray-200' id="iconoCerrarMenu"/>
+                <Bars3Icon className='text-indigo-900 w-7 h-7 place-self-center hover:bg-gray-200' id="iconoAbrirMenu"/>
+                <XMarkIcon className='text-indigo-900 w-7 h-7 place-self-end hover:bg-gray-200' id="iconoCerrarMenu"/>
             </label>
             <section className='flex flex-col justify-start mt-3 overflow-hidden'>
                 <div className='flex flex-col justify-center align-center p-2'>
                     <NuevoChat nombreClase={"btnNuevoChat"}/>
                 </div>
                 <div className='flex flex-col mt-1 justify-start historial'>
-                    <h2 className={`${mukta.className} antialised text-[18px] px-5 text-blue-900`}>Tus chats</h2>
+                    <h2 className={`${mukta.className} antialised text-[18px] px-5 text-indigo-900`}>Tus chats</h2>
                 </div>
                 <div className='flex flex-col justify-start items-center historial'>
                     {

@@ -5,7 +5,7 @@ export function NuevoChat({nombreClase}:{nombreClase: string}) {
     return (
         <form className={`${nombreClase} flex flex-row justify-center items-center`}>
             <button type="submit" className="rounded-lg p-2 hover:bg-gray-200 flex flex-row justify-start items-center gap-1">
-                <PencilSquareIcon className="w-7 h-7 text-gray-700"/> <span>Nuevo chat</span> 
+                <PencilSquareIcon className="w-7 h-7 text-indigo-900"/> <span>Nuevo chat</span> 
             </button>
         </form>
     );

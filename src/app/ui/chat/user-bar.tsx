@@ -40,9 +40,9 @@ export function BarraDeUsuario () {
     }, []);
 
     return (
-        <div className="flex flex-row mt-4 px-4 justify-end items-center rounded-lg h-10 w-screen gap-2">
-            <button id="idBtnLogout" className="flex flex-row gap-2 hover:bg-gray-200 rounded-lg py-3 px-2" onClick={() => setOpen(!open)}>
-                <UserIcon className="w-6 h-6 text-gray-700 cursor-pointer rounded-lg" /> {userName}
+        <div className="flex flex-row mt-4 px-4 justify-end items-center rounded-lg h-10 gap-2 place-self-end">
+            <button id="idBtnLogout" className="flex flex-row gap-2 rounded-lg py-3 px-2 hover:bg-gray-100 cursor-pointer" onClick={() => setOpen(!open)}>
+                <UserIcon className="w-6 h-6 text-gray-700 rounded-lg" /> {userName}
             </button>
 
             {open && <LogoutPanel ref={panelRef}/>}            
