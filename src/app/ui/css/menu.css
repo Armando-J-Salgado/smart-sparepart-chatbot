@@ -1,0 +1,78 @@
+:root {
+    --anchoMenu: 250px;
+}
+
+.checkMenu{
+    display: none;
+}
+
+#iconoAbrirMenu, #iconoCerrarMenu {
+    cursor: pointer;
+    transition: all 1s;
+    border-radius: 5px;
+}
+
+#iconoCerrarMenu {
+    display:none;
+}
+
+/* ESTO TENDRÁ QUE SER FLUID LUEGO */
+.checkMenu:checked ~ section {
+    width: var(--anchoMenu);
+}
+
+.checkMenu ~ section {
+    width: 45px; /*TO DO: AJUSTAR PARA QUE SE MANTENGA FIJO*/
+    transition: all 0.75s;
+}
+
+.checkMenu:checked ~ .checkMenuLabel #iconoAbrirMenu {
+    display: none;
+}
+
+.checkMenu:checked ~ .checkMenuLabel #iconoCerrarMenu {
+    display:block;
+}
+
+/* Boton nuevo chat */
+
+.checkMenu ~ section .btnNuevoChat button {
+    width: var(--anchoMenu); /*Misma medida que la section*/
+}
+
+.checkMenu ~ section .btnNuevoChat {
+    transition: all 0.75s;
+}
+
+.checkMenu ~ section .btnNuevoChat button span{
+    display: none;
+    transition: all 0.75s;
+    width: 100px;
+}
+
+.checkMenu:checked ~ section .btnNuevoChat button span{
+    transition-delay: 0.5s;
+    display: block;
+
+}
+
+/* Botones chats antiguos */
+
+.chatAntiguo button {
+    width: var(--anchoMenu);
+}
+
+.chatAntiguo button:hover .icon {
+    display: block;
+}
+
+/* divisiones de historial que desaparacen */
+.historial {
+    display: none;
+    transition: all 0.75s;
+    width: var(--anchoMenu);
+}
+
+.checkMenu:checked ~ section .historial {
+    display: block;
+}
