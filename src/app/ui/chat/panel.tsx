@@ -58,7 +58,7 @@ export default function Panel() {
         setStacked(isMultiline);
     };
 
-    const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
+    const handleInput = () => {
         autosizeAndDetectRows();
     };
 
@@ -70,9 +70,9 @@ export default function Panel() {
     }, [value]);
 
     return (
-        <div className="flex flex-col h-auto w-full items-center justify-center">
+        <div className="flex flex-col h-auto w-full items-center justify-center pl-5 md:pl-0">
             {estado === 'nuevo' ? (
-                <h1 className={`${mukta.className} text-[25px] md:text-[35px] font-medium`}>¿Qué repuesto estas buscando?</h1>
+                <h1 className={`${mukta.className} text-[25px] md:text-[35px] font-medium text-center`}>¿Qué repuesto estas buscando?</h1>
             ) : (
                 <section>
                     {/* Aquí se cargarán las conversaciones */}
@@ -81,6 +81,12 @@ export default function Panel() {
 
             <div className="bg-blue-50 mt-3 flex flex-col items-stretch justify-center border border-gray-300 rounded-lg w-10/12">
                 <form aria-labelledby="form-error bg-transparent justify-self-stretch">
+                    {/* TODO: 
+                    1. AGREGAR UN DIV Y UN CHECKBOX QUE PERMITA OCULTAR Y MOSTRAR LOS CAMPOS
+                    2. INTRODUCIR LAS ACCIONES QUE PERMITAN CARGAR OPTIONS A PARTIR DE UNA API, CORREGIR CAMPOS SEGÚN SEA NECESARIO
+                    3. INTRODUCIR UNA ACCIÓN POST PARA EL SUBMIT DEL FORMS
+                    4. AGREGAR EL MANEJO DE ERRORES 
+                    */}
                     <div className=" flex flex-col md:flex-row gap-4 rounded-md bg-transparent p-4 md:p-6 justify-self-stretch">
                         
                         {/* Marca */}

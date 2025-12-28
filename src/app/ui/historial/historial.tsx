@@ -75,7 +75,7 @@ export default async function ChatsAntiguos() {
     ];
 
     return (
-        <div className="flex flex-col h-screen justify-start p-2 bg-blue-50 border-r-solid border-r-2 border-r-gray-200 px-2">
+        <div className="idContainer pt-5 md:pt-0 md:flex flex-col h-screen justify-start p-2 bg-blue-50 border-r-solid border-r-2 border-r-gray-200 px-2">
             {/* Primero va la sección del boton */}
             <input type="checkbox" name="checkboxMenu" id="idCheckboxMenu" className='checkMenu'/>
             <label htmlFor="idCheckboxMenu" className='checkMenuLabel mt-2'>

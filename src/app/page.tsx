@@ -19,8 +19,8 @@ export default function Home() {
       <div className="flex h-20 shrink-0 items-end rounded-lg bg-indigo-900 p-4 md:h-45">
         <BuscadorLogo/>
       </div>
-      <div className="mt-4 flex grow flex-col gap-1 md:flex-row">
-        <div className="flex flex-col justify-center gap-5 rounded-lg bg-blue-50 px-6 py-10 md:w-3/5 md:px-20">
+      <div className="mt-4 flex grow flex-col gap-1 lg:flex-row">
+        <div className="flex flex-col justify-center gap-5 rounded-lg bg-blue-50 px-6 py-10 lg:w-3/5 lg:px-20">
           <Cog6ToothIcon className="w-20 h-20 text-indigo-900"/>
           <p className={`text-xl text-gray-800 md:text-3xl md:leading-normal ${work.className} antialised font-light`}>
             <strong className={`${mukta.className} antialised font-semibold text-[35px]`}>Bienvenido a Rocket Research</strong><br/>Este es el buscador con IA más avanzado para 
@@ -28,13 +28,13 @@ export default function Home() {
           </p>
           <Link
             href="/login"
-            className="flex items-center gap-5 self-start rounded-lg bg-green-300 px-6 py-3 text-sm font-medium text-indigo-900 transition-colors hover:bg-indigo-900 hover:text-green-300 md:text-base"
+            className="flex items-center gap-2 self-start rounded-lg bg-green-300 px-6 py-3 text-sm font-medium text-indigo-900 transition-colors hover:bg-indigo-900 hover:text-green-300 md:text-base"
             >
-              <span className="font-medium">Iniciar sesión</span> <ChevronDoubleRightIcon className="w-5 md:w-6" />
+              <span className="font-medium text-[20px]">Iniciar sesión</span> <ChevronDoubleRightIcon className="w-6 md:w-6" />
           </Link>
         </div>
         {/* Aquí ira la imagen */}
-        <div className="flex items-center justify-center md:w-2/5 md:px-5 justify-self-strecth">
+        <div className="flex items-center justify-center py-3 lg:py-0 lg:w-2/5 lg:px-5 justify-self-strecth">
           <Image 
             src = "/landing/repuestos.jpg"
             width={600}

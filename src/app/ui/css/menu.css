@@ -16,13 +16,30 @@
     display:none;
 }
 
-/* ESTO TENDRÁ QUE SER FLUID LUEGO */
 .checkMenu:checked ~ section {
     width: var(--anchoMenu);
 }
 
 .checkMenu ~ section {
-    width: 45px; /*TO DO: AJUSTAR PARA QUE SE MANTENGA FIJO*/
+    width: 45px;
+}
+
+/* SOLO PARA CELULAR */
+@media screen and (max-width: 767px) {
+
+    .idContainer {
+        position: absolute;
+        left: 0;
+        z-index: 20;
+        transition: all 0.75s;
+    }
+
+    .idContainer:has(.checkMenu:checked) {
+        width: var(--anchoMenu);
+    }
+}
+
+.checkMenu ~ section {
     transition: all 0.75s;
 }
 
@@ -41,7 +58,7 @@
 }
 
 .checkMenu ~ section .btnNuevoChat {
-    transition: all 0.75s;
+    transition: all 0.75s ease-in-out;
 }
 
 .checkMenu ~ section .btnNuevoChat button span{
@@ -69,7 +86,7 @@
 /* divisiones de historial que desaparacen */
 .historial {
     display: none;
-    transition: all 0.75s;
+    transition: all 0.75s ease-in-out;
     width: var(--anchoMenu);
 }
 
