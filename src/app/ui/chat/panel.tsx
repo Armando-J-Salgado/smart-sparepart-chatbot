@@ -3,11 +3,16 @@ import { useEffect, useState } from "react";
 import { useRef } from "react";
 import {mukta} from '@/app/ui/fonts';
 import { PaperAirplaneIcon } from "@heroicons/react/16/solid";
+import { ChevronUpIcon } from "@heroicons/react/20/solid";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { Make, fetchMakes } from "@/app/lib/filters/fetchMakes";
 
 export default function Panel() {
     
+    // ESTADO PARA MOSTRAR OCULTAR INTERACCIONES
     const [estado, setEstado] = useState('nuevo');
 
+    // ESTADOS PARA CONTROLAR EL TAMAÑO DEL TEXT AREA
     const [value, setValue] = useState('');
     const [stacked, setStacked] = useState(false);
     const ref = useRef<HTMLTextAreaElement>(null);
@@ -69,6 +74,24 @@ export default function Panel() {
         return () => window.removeEventListener('resize', onResize);
     }, [value]);
 
+    // ESTADO PARA CONTROLAR VISIBILIDAD DE SELECTS
+    const [visible, setVisible] = useState(true);
+
+    const toggleVisibility = () => {
+        setVisible(!visible);
+    };
+
+    // ESTADO PARA CONTROLAR LAS OPCIONES DEL SELECT
+    const [makes, setMakes] = useState<Make[]>([]);
+    const [currentMake, setCurrentMake] = useState("");
+
+    useEffect(() => {
+        fetchMakes()
+        .then((makes) => setMakes(makes))
+        .catch((err) => console.error(err));
+        console.log("Esto se ha ejecutado")
+    }, []);
+
     return (
         <div className="flex flex-col h-auto w-full items-center justify-center pl-5 md:pl-0">
             {estado === 'nuevo' ? (
@@ -82,37 +105,53 @@ export default function Panel() {
             <div className="bg-blue-50 mt-3 flex flex-col items-stretch justify-center border border-gray-300 rounded-lg w-10/12">
                 <form aria-labelledby="form-error bg-transparent justify-self-stretch">
                     {/* TODO: 
-                    1. AGREGAR UN DIV Y UN CHECKBOX QUE PERMITA OCULTAR Y MOSTRAR LOS CAMPOS
                     2. INTRODUCIR LAS ACCIONES QUE PERMITAN CARGAR OPTIONS A PARTIR DE UNA API, CORREGIR CAMPOS SEGÚN SEA NECESARIO
                     3. INTRODUCIR UNA ACCIÓN POST PARA EL SUBMIT DEL FORMS
                     4. AGREGAR EL MANEJO DE ERRORES 
                     */}
-                    <div className=" flex flex-col md:flex-row gap-4 rounded-md bg-transparent p-4 md:p-6 justify-self-stretch">
+                    {/* Ocultar campos */}
+                    <div className="flex flex-row justify-end rounded-md pt-4 pr-4 md:pt-6 md:pr-6 bg-transparent justify-self-stretch">
+                        <input 
+                        type="checkbox" 
+                        id="idCheckboxHide" 
+                        className="hidden"
+                        onClick={toggleVisibility} 
+                        />
+                        <label htmlFor="idCheckboxHide" className="m-1">
+                            <ChevronUpIcon className={`${visible ? 'hidden' : 'block mb-2'} text-indigo-900 w-7 h-7 place-self-center hover:bg-gray-200 hover:text-green-500 cursor-pointer rounded-md transition duration-700`} />
+                            <ChevronDownIcon className={`${visible ? 'block':'hidden'} text-indigo-900 w-7 h-7 place-self-center hover:bg-gray-200 hover:text-green-500 cursor-pointer rounded-md transition duration-1000`} />
+                        </label>
+                    </div>
+
+                    {/* FILTROS */}
+                    <div className={`${visible ? 'block' : 'hidden'} flex flex-col md:flex-row gap-4 rounded-md bg-transparent p-4 md:p-6 justify-self-stretch transition duration-500`}>
                         
-                        {/* Marca */}
                         <div className="flex flex-col bg-gray-50 h-15 w-full md:flex-grow-1 px-2 rounded-lg justify-center items-center">
-                            <label className="relative block cursor-pointer w-full">
-                                <select 
-                                    name="marca"
-                                    id="idSelectMarca"
-                                    className="peer w-full bg-transparent rounded-md border border-gray-300 pl-2 pr-6 pt-4 pb-2 text-sm focus:outline-none focus:border-indigo-800"
-                                    defaultValue=""
-                                    aria-describedby="marca-error"
-                                    >
-                                        <option value="" disabled>
-                                            Selecciona una marca
+                        <label className="relative block cursor-pointer w-full">
+                            <select 
+                                name="marca"
+                                id="idSelectMarca"
+                                className="peer w-full bg-transparent rounded-md border border-gray-300 pl-2 pr-6 pt-4 pb-2 text-sm focus:outline-none focus:border-indigo-800"
+                                value={currentMake}
+                                onChange={(e) => setCurrentMake(e.target.value)}
+                                aria-describedby="marca-error"
+                                >
+                                    <option value="">
+                                        Selecciona una marca
+                                    </option>
+                                    {makes.map((make) => (
+                                        <option key={make.value} value={make.value}>
+                                            {make.label}
                                         </option>
-                                        <option value="Honda">Honda</option>
-                                        <option value="Kia">Kia</option>
-                                        {/* Aquí irá la lógica para extraer las marcas disponibles */}
-                                    </select>
-                                    <span
-                                        className="absolute left-2 top-2 text-gray-500 text-sm transition-all peer-focus:text-xs peer-focus:-top-1 peer-focus:text-indigo-800 peer-not-placeholder-shown: text-xs peer-not-placeholder-shown:-top-1 bg-gray-50 px-1"
-                                    >
-                                        Marca
-                                    </span>
-                            </label>
-                        </div>
+                                    ))}
+                                </select>
+                                <span
+                                    className="absolute left-2 top-2 text-gray-500 text-sm transition-all peer-focus:text-xs peer-focus:-top-1 peer-focus:text-indigo-800 peer-not-placeholder-shown: text-xs peer-not-placeholder-shown:-top-1 bg-gray-50 px-1"
+                                >
+                                    Marca
+                                </span>
+                        </label>
+                    </div>
                         {/* Aquí ira el mensaje de error */}
                         
                         {/* Modelo */}
